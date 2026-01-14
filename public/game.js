@@ -43,10 +43,16 @@ class Game {
       }
     });
 
-    document.getElementById('session-code').addEventListener('keypress', (e) => {
+    const sessionCodeInput = document.getElementById('session-code');
+    sessionCodeInput.addEventListener('keypress', (e) => {
       if (e.key === 'Enter') {
         this.joinGame();
       }
+    });
+
+    // Auto-uppercase session code as user types
+    sessionCodeInput.addEventListener('input', (e) => {
+      e.target.value = e.target.value.toUpperCase();
     });
 
     // Initialize renderer
@@ -74,7 +80,8 @@ class Game {
 
     // Join error
     this.socket.on('join-error', (data) => {
-      this.showError(data.error);
+      this.showError(data.error + ' - Please check the code and try again');
+      this.showScreen('lobby');
     });
 
     // Player joined
