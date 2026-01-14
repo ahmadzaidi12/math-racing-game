@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Racing Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Lobby Screen -->
+    <div id="lobby-screen" class="screen active">
+      <h1>Math Racing Game</h1>
+      <p class="subtitle">Race by solving math problems!</p>
+
+      <div class="menu-options">
+        <div class="menu-section">
+          <h2>Create New Game</h2>
+          <input type="text" id="create-name" placeholder="Your Name" maxlength="20">
+          <button id="create-btn" class="btn btn-primary">Create Game</button>
+        </div>
+
+        <div class="divider">OR</div>
+
+        <div class="menu-section">
+          <h2>Join Game</h2>
+          <input type="text" id="join-name" placeholder="Your Name" maxlength="20">
+          <input type="text" id="session-code" placeholder="Session Code" maxlength="6">
+          <button id="join-btn" class="btn btn-primary">Join Game</button>
+        </div>
+      </div>
+
+      <div id="error-message" class="error-message"></div>
+    </div>
+
+    <!-- Waiting Screen -->
+    <div id="waiting-screen" class="screen">
+      <h1>Waiting for Players...</h1>
+      <div class="session-info">
+        <p>Session Code:</p>
+        <div id="session-code-display" class="session-code-box"></div>
+        <p class="hint">Share this code with another player</p>
+      </div>
+
+      <div id="players-waiting" class="players-list">
+        <div class="player-card">
+          <span class="player-icon">🏎️</span>
+          <span class="player-name">Waiting...</span>
+        </div>
+        <div class="player-card">
+          <span class="player-icon">🏎️</span>
+          <span class="player-name">Waiting...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Countdown Screen -->
+    <div id="countdown-screen" class="screen">
+      <div id="countdown-number" class="countdown">3</div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <div class="game-header">
+        <div id="player1-info" class="player-info">
+          <div class="player-name-tag">Player 1</div>
+          <div class="player-stats">
+            <span class="stat">Speed: <span id="p1-speed">0</span></span>
+            <span class="stat">Score: <span id="p1-score">0</span></span>
+          </div>
+        </div>
+
+        <div id="player2-info" class="player-info">
+          <div class="player-name-tag">Player 2</div>
+          <div class="player-stats">
+            <span class="stat">Speed: <span id="p2-speed">0</span></span>
+            <span class="stat">Score: <span id="p2-score">0</span></span>
+          </div>
+        </div>
+      </div>
+
+      <canvas id="game-canvas"></canvas>
+
+      <div class="question-panel">
+        <div class="question-container">
+          <div id="question-text" class="question-text">5 × 8</div>
+          <div class="answer-section">
+            <input type="number" id="answer-input" placeholder="Your answer" autocomplete="off">
+            <button id="submit-btn" class="btn btn-submit">Submit</button>
+          </div>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen">
+      <h1>🏁 Race Complete!</h1>
+      <div id="winner-announcement" class="winner-announcement"></div>
+      <div id="final-stats" class="final-stats"></div>
+      <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="renderer.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
